@@ -10,9 +10,7 @@
 #define PDF_MARKER_SIZE 12
 #define PDF_TRAILER_SIZE (PDF_MARKER_SIZE + sizeof(DWORD))
 
-static const BYTE PDF_MARKER[PDF_MARKER_SIZE] = {
-    '%', '%', 'C', 'L', 'O', 'A', 'K', 'P', 'D', 'F', '%', '%'
-};
+static const BYTE PDF_MARKER[PDF_MARKER_SIZE] = {'%', '%', 'C', 'L', 'O', 'A', 'K', 'P', 'D', 'F', '%', '%'};
 
 static BOOL pdf_marker_matches(IN const BYTE *tail) {
     for (DWORD i = 0; i < PDF_MARKER_SIZE; i++) {
