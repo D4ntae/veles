@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/veles.png" alt="Veles — Payload Generation Framework" width="760">
+  <img src="assets/veles.svg" alt="Veles — Payload Generation Framework" width="760">
 
   <p><strong>A configuration-driven framework for building composable Windows loader artifacts.</strong></p>
 </div>
