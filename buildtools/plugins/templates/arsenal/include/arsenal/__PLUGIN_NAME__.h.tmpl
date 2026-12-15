@@ -1,0 +1,12 @@
+#pragma once
+#include "plugin_selection.h"
+#include "loader_types.h"
+
+#if __PLUGIN_MACRO__
+Result __PLUGIN_NAME___run(PInstance inst);
+#else
+static inline Result __PLUGIN_NAME___run(PInstance inst) {
+  (void)inst;
+  return RESULT_OK;
+}
+#endif

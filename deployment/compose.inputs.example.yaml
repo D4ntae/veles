@@ -1,0 +1,19 @@
+# Optional local inputs. The host preset directory replaces the bundled presets.
+# Create both source directories before using this file:
+# docker compose -f deployment/docker-compose.yaml \
+#   -f deployment/compose.inputs.example.yaml up --build
+services:
+  veles-server:
+    volumes:
+      - type: bind
+        source: ./presets
+        target: /app/presets
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../payloads
+        target: /app/payloads
+        read_only: true
+        bind:
+          create_host_path: false

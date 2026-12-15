@@ -1,0 +1,3 @@
+[plugin]
+name = "PDF delivery"
+description = "Extract the payload from a PDF file at runtime."

@@ -1,0 +1,3 @@
+[plugin]
+name = "Raw output"
+description = "Publish the selected core artifact without additional packaging."

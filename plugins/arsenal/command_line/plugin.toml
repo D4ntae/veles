@@ -1,0 +1,3 @@
+[plugin]
+name = "Command line"
+description = "Present a configured command line to a mapped native PE."

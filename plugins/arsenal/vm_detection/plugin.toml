@@ -1,0 +1,3 @@
+[plugin]
+name = "VM detection"
+description = "Detect virtualized environments."

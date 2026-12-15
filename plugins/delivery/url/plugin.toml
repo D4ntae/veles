@@ -1,0 +1,3 @@
+[plugin]
+name = "URL delivery"
+description = "Fetch the payload from a URL at runtime."

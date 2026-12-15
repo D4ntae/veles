@@ -1,0 +1,51 @@
+services:
+  veles-server:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    cpus: "${VELES_CPU_LIMIT:-2.0}"
+    mem_limit: ${VELES_MEMORY_LIMIT:-4g}
+    pids_limit: ${VELES_PID_LIMIT:-256}
+    tmpfs:
+      - /work:rw,nosuid,nodev,size=2g,uid=10001,gid=10001,mode=0700
+      # Allow the 512 MiB free-space floor plus two 128 MiB request reservations.
+      - /tmp:rw,nosuid,nodev,size=1g,mode=1777
+    # The application also enforces single ownership with /data/service.lock.
+    command: >
+      uvicorn deployment.app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --workers 1
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - veles-data:/data
+    environment:
+      VELES_DATA_DIR: /data
+      VELES_PRESET_DIR: /app/presets
+      VELES_PAYLOAD_DIR: /app/payloads
+      VELES_BUILD_WORKSPACE: /work/veles
+      VELES_BUILD_TIMEOUT: "900"
+      VELES_INITIAL_USERNAME: ${VELES_INITIAL_USERNAME:-veles}
+      # Empty means generate a bootstrap password on the first startup.
+      VELES_INITIAL_PASSWORD: ${VELES_INITIAL_PASSWORD:-}
+      VELES_TOKEN_TTL_HOURS: ${VELES_TOKEN_TTL_HOURS:-12}
+      VELES_MAX_REQUEST_BYTES: ${VELES_MAX_REQUEST_BYTES:-134217728}
+      VELES_MAX_UPLOAD_BYTES: ${VELES_MAX_UPLOAD_BYTES:-67108864}
+      VELES_MAX_PROFILE_BYTES: ${VELES_MAX_PROFILE_BYTES:-2097152}
+      VELES_MAX_ATTACHMENTS: ${VELES_MAX_ATTACHMENTS:-16}
+      VELES_MAX_SUBMISSIONS: ${VELES_MAX_SUBMISSIONS:-2}
+      VELES_MAX_PENDING_BUILDS: ${VELES_MAX_PENDING_BUILDS:-20}
+      VELES_MAX_BUILD_LOG_BYTES: ${VELES_MAX_BUILD_LOG_BYTES:-10485760}
+      VELES_MAX_ARTIFACT_BYTES: ${VELES_MAX_ARTIFACT_BYTES:-10737418240}
+      VELES_MIN_FREE_BYTES: ${VELES_MIN_FREE_BYTES:-536870912}
+      VELES_ARTIFACT_RETENTION_HOURS: ${VELES_ARTIFACT_RETENTION_HOURS:-168}
+    restart: unless-stopped
+
+volumes:
+  veles-data:

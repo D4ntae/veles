@@ -1,0 +1,71 @@
+name: Infrastructure tests
+
+on:
+  pull_request:
+    paths:
+      - "veles.py"
+      - "docs/src/content/docs/**"
+      - "buildtools/**"
+      - "include/**"
+      - "plugins/**"
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "requirements-dev.txt"
+      - "requirements.txt"
+      - "deployment/requirements.txt"
+      - ".github/workflows/infrastructure-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "veles.py"
+      - "docs/src/content/docs/**"
+      - "buildtools/**"
+      - "include/**"
+      - "plugins/**"
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "requirements-dev.txt"
+      - "requirements.txt"
+      - "deployment/requirements.txt"
+      - ".github/workflows/infrastructure-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install test dependencies only
+        run: python -m pip install -r requirements-dev.txt
+      - name: Lint tests
+        run: python -m ruff check tests
+      - name: Check test formatting
+        run: python -m ruff format --check tests
+      - name: Test infrastructure contracts
+        run: >-
+          python -m pytest -ra
+          --cov=buildtools.clean
+          --cov=buildtools.publication
+          --cov=buildtools.config
+          --cov=buildtools.schema
+          --cov=buildtools.runner
+          --cov-branch
+          --cov-report=term-missing
+          --cov-fail-under=85
+      - name: Check targeted infrastructure mutations
+        run: python tests/check_mutations.py

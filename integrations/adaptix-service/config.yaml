@@ -1,0 +1,13 @@
+extender_type: "service"
+extender_file: "veles_service.so"
+ax_file: "veles_service.axs"
+
+service_name: "veles"
+
+# Optional default Veles Deployment API base URL used before an operator
+# saves their own configuration. Operators configure URL, username and
+# password from the Veles -> Config menu; that per-operator value takes
+# precedence. The service calls POST <base>/api/v1/auth/login and
+# GET <base>/api/v1/schema.
+# Example: "http://127.0.0.1:8000"
+service_config: "http://127.0.0.1:8000"

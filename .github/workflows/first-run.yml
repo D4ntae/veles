@@ -1,0 +1,54 @@
+name: Docker first run
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start fresh deployments and verify sign-in
+        shell: bash
+        run: |
+          unset VELES_INITIAL_PASSWORD VELES_INITIAL_USERNAME
+          api() { docker compose -p veles-smoke-api -f deployment/docker-compose.yaml "$@"; }
+          api up --build -d
+          docker compose -p veles-smoke-ui -f deployment/frontend/compose.yaml up --build -d
+          for _ in {1..60}; do
+            password=$(api logs --no-color --no-log-prefix veles-server |
+              awk '/^Initial password for veles: / && !found { print $5; found=1 }')
+            if [[ -n "$password" ]]; then break; fi
+            sleep 1
+          done
+          if [[ -z "$password" ]]; then
+            echo 'The API did not generate a bootstrap password.' >&2
+            exit 1
+          fi
+          echo "::add-mask::$password"
+          smoke_payload=/tmp/veles-smoke-windows-calc.exe
+          api exec -T veles-server sh -c \
+            'x86_64-w64-mingw32-gcc -std=c11 -Wall -Wextra -Werror -O2 \
+            tests/fixtures/windows_calc.c -o /tmp/windows_calc.exe && \
+            cat /tmp/windows_calc.exe' > "$smoke_payload"
+          VELES_INITIAL_PASSWORD="$password" \
+            VELES_SMOKE_PAYLOAD="$smoke_payload" \
+            python3 tests/smoke_first_run.py
+      - name: Show container state on failure
+        if: failure()
+        run: |
+          docker compose -p veles-smoke-api -f deployment/docker-compose.yaml ps --all
+          docker compose -p veles-smoke-ui -f deployment/frontend/compose.yaml ps --all
+      - name: Remove disposable deployments
+        if: always()
+        run: |
+          docker compose -p veles-smoke-ui -f deployment/frontend/compose.yaml down --volumes
+          docker compose -p veles-smoke-api -f deployment/docker-compose.yaml down --volumes
+          rm -f /tmp/veles-smoke-windows-calc.exe

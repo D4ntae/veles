@@ -1,0 +1,11 @@
+#include "pipeline/__PLUGIN_NAME__.h"
+
+Result decode___PLUGIN_NAME__(IN PInstance inst, IN PBYTE input, IN SIZE_T input_len,
+                      OUT PBYTE *output, OUT SIZE_T *output_len) {
+  (void)inst;
+  if (!input || !output || !output_len)
+    return RESULT_APP("invalid __PLUGIN_NAME__ decoder parameters");
+  *output = input;
+  *output_len = input_len;
+  return RESULT_OK;
+}

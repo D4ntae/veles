@@ -1,0 +1,6 @@
+--target=x86_64-w64-mingw32
+-std=gnu11
+-DWIN_X64
+-D_WIN64
+-Iinclude
+-isystem/usr/x86_64-w64-mingw32/include

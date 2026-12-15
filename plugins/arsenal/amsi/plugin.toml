@@ -1,0 +1,3 @@
+[plugin]
+name = "AMSI"
+description = "Configure AMSI handling."

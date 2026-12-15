@@ -1,0 +1,17 @@
+BasedOnStyle: Google
+IndentWidth: 4
+# A finite, deliberately high limit lets clang-format join pre-wrapped calls.
+ColumnLimit: 9999
+SortIncludes: false
+
+BreakBeforeBraces: Attach
+
+BinPackParameters: false
+BinPackArguments: true
+
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowAllArgumentsOnNextLine: false
+
+PenaltyBreakBeforeFirstCallParameter: 1
+PointerAlignment: Right
+AlignAfterOpenBracket: DontAlign

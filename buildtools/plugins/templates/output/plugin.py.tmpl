@@ -1,0 +1,15 @@
+from buildtools.plugins import OutputPlan, OutputPluginPlan, Plugin
+
+
+class __CLASS_NAME__OutputPlugin(Plugin):
+    def configure(self, ctx) -> OutputPluginPlan:
+        del ctx
+        return OutputPluginPlan(
+            output=OutputPlan(
+                accepted_core_formats=("__CORE_OUTPUT__",),
+                summary={"package": __DISPLAY_NAME_LITERAL__},
+            )
+        )
+
+
+PLUGIN = __CLASS_NAME__OutputPlugin()

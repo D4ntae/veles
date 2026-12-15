@@ -1,0 +1,10 @@
+# Install the Python runtime and deployment dependencies used during test collection.
+-r requirements.txt
+-r deployment/requirements.txt
+
+# Reference implementation used to validate the built-in LZ4 encoder.
+lz4>=4,<5
+
+pytest>=8,<10
+pytest-cov>=6,<8
+ruff>=0.11,<1

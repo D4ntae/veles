@@ -1,0 +1,3 @@
+[plugin]
+name = "Sleep"
+description = "Configure sleep behavior."

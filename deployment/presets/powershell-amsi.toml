@@ -1,0 +1,46 @@
+# PowerShell output with runtime AMSI handling
+#
+# Wraps an x64 raw shellcode payload in the bundled PowerShell launcher. The
+# native Veles loader enables the AMSI arsenal plugin after it starts running.
+# This does not bypass scanning that may occur while PowerShell initially reads
+# or compiles the wrapper itself; it affects later AMSI calls in that process.
+#
+# CLI example:
+#   python veles.py build \
+#     --config deployment/presets/powershell-amsi.toml \
+#     --payload-path payloads/payload.bin
+#
+# The published artifact is dist/veles.ps1. In the web UI, select this preset
+# and upload or choose a .bin or .raw shellcode payload.
+
+[plugins]
+arsenal = [
+    "amsi",
+    "iat_masking",
+]
+pipeline = ["aes"]
+delivery = "resource"
+processor = "shellcode"
+injection = "thread"
+output = "powershell"
+
+[build]
+mode = "release"
+llvm_passes = ["string_obfuscation", "instruction_substitution", "cff"]
+api_hashing = "all"
+syscalls = "indirect"
+payload_type = "shellcode"
+main_thread = "loop"
+
+[payload]
+format = "shellcode"
+
+[arsenal.amsi]
+mode = "patch"
+
+[arsenal.iat_masking]
+enabled = true
+count = 5
+
+[pipeline.aes]
+keying_method = "none"

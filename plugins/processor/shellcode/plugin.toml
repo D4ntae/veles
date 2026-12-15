@@ -1,0 +1,3 @@
+[plugin]
+name = "Shellcode processor"
+description = "Copy shellcode into executable memory and prepare its entry point."

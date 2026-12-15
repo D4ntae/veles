@@ -1,0 +1,3 @@
+[plugin]
+name = "Compression pipeline stage"
+description = "Compress the payload."

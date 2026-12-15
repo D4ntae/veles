@@ -1,0 +1,5 @@
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+python-multipart>=0.0.9,<1
+aiosqlite>=0.20,<1
+tomli-w>=1.1,<2

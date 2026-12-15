@@ -1,0 +1,11 @@
+schema_version = 1
+
+[provider]
+id = "crystal-palace"
+name = "Crystal Palace"
+input_formats = ["pe-dll"]
+tools = ["make", "cpl", "x86_64-w64-mingw32-gcc", "x86_64-w64-mingw32-ld"]
+assets = ["provider.py", "loader.spec", "Makefile", "LICENSE", "libtcg.x64.zip", "include/tcg.h", "include/peload.h", "src/loader.c", "src/peload.c"]
+
+[expectations]
+entry_point = "The input DLL invokes Veles synchronously from DllMain when attached."

@@ -1,0 +1,7 @@
+#pragma once
+#include "loader_types.h"
+
+Result fetch_impl(IN PInstance inst, OUT PBYTE *binary,
+                      OUT SIZE_T *bin_len);
+void delivery_cleanup(IN PInstance inst, IN PBYTE binary,
+                      IN SIZE_T bin_len);

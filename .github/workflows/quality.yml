@@ -1,0 +1,70 @@
+name: Code quality
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python lint and formatting
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Ruff
+        run: python -m pip install ruff==0.11.13
+
+      - name: Lint Python
+        run: ruff check .
+
+      - name: Check Python formatting
+        run: ruff format --check .
+
+  native:
+    name: C and C++ lint and formatting
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install native quality tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clang-format cppcheck
+
+      - name: Check native formatting
+        run: python veles.py format --check
+
+      - name: Lint native code
+        shell: bash
+        run: |
+          mapfile -d '' sources < <(
+            find include src plugins providers passes-src \
+              -type f \( -name '*.c' -o -name '*.cpp' \) -print0
+          )
+          cppcheck \
+            --check-level=exhaustive \
+            --enable=warning,performance,portability \
+            --error-exitcode=1 \
+            --inline-suppr \
+            --quiet \
+            --suppress=missingIncludeSystem \
+            --suppress=unusedFunction \
+            --suppress=autoVariables:src/lib/iathooking.c \
+            -DIN= -DOUT= -DOPTIONAL= -D_M_X64=1 \
+            -Iinclude \
+            "${sources[@]}"

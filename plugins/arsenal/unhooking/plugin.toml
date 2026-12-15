@@ -1,0 +1,3 @@
+[plugin]
+name = "NTDLL unhooking"
+description = "Restore clean ntdll syscall stubs from a freshly mapped copy."

@@ -1,0 +1,3 @@
+[plugin]
+name = "PowerShell output"
+description = "Wrap the output in PowerShell."

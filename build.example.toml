@@ -1,0 +1,51 @@
+[plugins]
+arsenal = [
+    "etw",
+    "amsi",
+    "sleep",
+    "iat_masking",
+    "debugger_detection",
+    "unhooking"
+]
+pipeline = ["compression", "aes"]
+delivery = "resource"
+processor = "shellcode"
+injection = "thread"
+output = "powershell"
+
+[build]
+mode = "release"
+llvm_passes = ["string_obfuscation", "cff", "instruction_substitution"]
+api_hashing = "all"
+syscalls = "indirect"
+payload_type = "shellcode"
+
+[payload]
+path = "payloads/payload.bin"
+
+[arsenal.etw]
+mode = "patchless"
+
+[arsenal.unhooking]
+mode = "known_dlls"
+
+[arsenal.amsi]
+mode = "patch"
+
+[arsenal.sleep]
+mode = "math"
+sleep_amount = 5
+
+[arsenal.iat_masking]
+enabled = true
+count = 7
+
+[arsenal.debugger_detection]
+mode = "flags"
+
+[pipeline.compression]
+method = "lz4"
+
+[pipeline.aes]
+keying_method = "domain"
+keying_env_value = "maldev.lab"

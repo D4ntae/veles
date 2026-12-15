@@ -1,0 +1,7 @@
+#include "injection/__PLUGIN_NAME__.h"
+
+Result execute_impl(IN PInstance inst, IN PVOID entry_point) {
+  (void)inst;
+  (void)entry_point;
+  return RESULT_APP("__PLUGIN_ID__ is not implemented");
+}

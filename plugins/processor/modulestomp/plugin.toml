@@ -1,0 +1,3 @@
+[plugin]
+name = "Module stomp processor"
+description = "Map a PE image over a sacrificial DLL for execution."

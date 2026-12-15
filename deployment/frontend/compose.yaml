@@ -1,0 +1,8 @@
+services:
+  veles-frontend:
+    build:
+      context: ../..
+      dockerfile: deployment/frontend/Dockerfile
+    ports:
+      - "127.0.0.1:1234:80"
+    restart: unless-stopped

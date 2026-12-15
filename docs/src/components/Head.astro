@@ -1,0 +1,6 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import { ClientRouter } from 'astro:transitions';
+---
+<Default><slot /></Default>
+<ClientRouter fallback="swap" />

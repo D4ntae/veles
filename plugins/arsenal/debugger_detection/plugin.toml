@@ -1,0 +1,3 @@
+[plugin]
+name = "Debugger detection"
+description = "Detect attached debuggers."

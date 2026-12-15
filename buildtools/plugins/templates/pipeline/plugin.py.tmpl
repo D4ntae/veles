@@ -1,0 +1,26 @@
+from buildtools.plugins import (
+    PipelinePluginPlan,
+    PipelineStagePlan,
+    Plugin,
+    PreparedPipelineStage,
+)
+
+
+def prepare_stage(config, require_reproducible: bool) -> PreparedPipelineStage:
+    del config, require_reproducible
+    return PreparedPipelineStage(encode=lambda data: data)
+
+
+class __CLASS_NAME__PipelinePlugin(Plugin):
+    def configure(self, ctx) -> PipelinePluginPlan:
+        del ctx
+        return PipelinePluginPlan(
+            pipeline_stage=PipelineStagePlan(
+                name="__PLUGIN_NAME__",
+                decode_function="decode___PLUGIN_NAME__",
+                prepare=prepare_stage,
+            )
+        )
+
+
+PLUGIN = __CLASS_NAME__PipelinePlugin()

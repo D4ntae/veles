@@ -1,0 +1,11 @@
+#include "process.h"
+
+Result process_impl(IN PInstance inst, IN PBYTE binary, IN SIZE_T bin_len, OUT PBYTE *entry_point, OUT PVOID *mapped_address, OUT SIZE_T *mapped_length) {
+    (void)inst;
+    (void)binary;
+    (void)bin_len;
+    (void)entry_point;
+    (void)mapped_address;
+    (void)mapped_length;
+    return RESULT_APP("__PLUGIN_ID__ is not implemented");
+}

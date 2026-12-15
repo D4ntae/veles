@@ -1,0 +1,3 @@
+[plugin]
+name = "CreateThread injection"
+description = "Execute in a newly created thread."

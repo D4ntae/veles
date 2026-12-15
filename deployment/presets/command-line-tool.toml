@@ -1,0 +1,63 @@
+# Command-line tool preset
+#
+# Wraps a compatible x64 native Windows command-line tool into a self-contained
+# console EXE that presents a configured command line to the wrapped tool.
+#
+# How to use it:
+#   1. Put the tool PE you want to wrap somewhere locally, for example:
+#        payloads/whoami.exe
+#   2. Build with the CLI and point --payload-path at the tool. Set the complete
+#      payload command line (including argv[0]) with --payload-command-line:
+#        python veles.py build --config deployment/presets/command-line-tool.toml \
+#          --payload-path payloads/whoami.exe \
+#          --payload-command-line 'whoami.exe /all'
+#      Alternatively, select this preset in the web UI, pick the tool as the
+#      payload, and edit the Payload command line field.
+#
+# The result is a console EXE in dist/: run it from a shell and the wrapped
+# tool executes with the configured command line, printing its usual output.
+
+[plugins]
+arsenal = [
+    "command_line",
+    "debugger_detection",
+    "etw",
+    "iat_masking",
+    "unhooking",
+]
+pipeline = ["aes"]
+delivery = "resource"
+processor = "pe"
+injection = "thread"
+output = "raw"
+
+[build]
+mode = "release"
+llvm_passes = ["string_obfuscation", "instruction_substitution", "cff"]
+api_hashing = "all"
+syscalls = "indirect"
+payload_type = "pe"
+subsystem = "console"
+main_thread = "terminate"
+
+[payload]
+format = "exe"
+
+[arsenal.command_line]
+value = 'whoami.exe /all'
+
+[arsenal.debugger_detection]
+mode = "flags"
+
+[arsenal.etw]
+mode = "patchless"
+
+[arsenal.iat_masking]
+enabled = true
+count = 5
+
+[arsenal.unhooking]
+mode = "known_dlls"
+
+[pipeline.aes]
+keying_method = "none"

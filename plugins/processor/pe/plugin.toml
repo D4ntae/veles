@@ -1,0 +1,3 @@
+[plugin]
+name = "Reflective PE processor"
+description = "Map and prepare a Windows PE image for execution."

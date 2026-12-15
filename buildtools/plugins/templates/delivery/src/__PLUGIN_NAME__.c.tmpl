@@ -1,0 +1,16 @@
+#include "delivery/__PLUGIN_NAME__.h"
+
+Result fetch_impl(IN PInstance inst, OUT PBYTE *binary,
+                      OUT SIZE_T *bin_len) {
+  (void)inst;
+  (void)binary;
+  (void)bin_len;
+  return RESULT_APP("__PLUGIN_ID__ is not implemented");
+}
+
+void delivery_cleanup(IN PInstance inst, IN PBYTE binary,
+                      IN SIZE_T bin_len) {
+  (void)inst;
+  (void)binary;
+  (void)bin_len;
+}
